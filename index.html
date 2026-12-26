@@ -2014,6 +2014,118 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
 .toast span:last-child { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 899px) { .toast { bottom: 92px; } }
 
+/* ---------- 05 留言板（本机暂存） ---------- */
+.gb-grid {
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.gb-big {
+  margin: 0; font-family: var(--ef-font-ui);
+  font-size: clamp(1.5rem, 2.9vw, 2.2rem); font-weight: 800; line-height: 1.32; letter-spacing: -.01em;
+  color: var(--ef-ink-1);
+}
+.gb-desc {
+  margin: .85rem 0 0; font-family: var(--ef-font-text);
+  font-size: .95rem; line-height: 1.85; color: var(--ef-ink-3);
+}
+.gb-local-note {
+  display: flex; align-items: flex-start; gap: .6rem;
+  margin: 1.35rem 0 0; padding: .8rem .95rem;
+  border: 1px dashed var(--ef-border-strong); border-radius: 3px;
+  background: var(--ef-bg-1);
+  font-family: var(--ef-font-text); font-size: .82rem; line-height: 1.7; color: var(--ef-ink-3);
+}
+.gb-local-note .dot { margin-top: .5em; }
+.gb-local-note strong { color: var(--ef-ink-1); font-weight: 700; }
+
+.gb-form { padding: 0; overflow: hidden; }
+.gb-form-head {
+  --ef-stripe-color: rgba(255, 255, 255, .09);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .78rem 1.15rem; background: #171717; color: #ffffff;
+  border-bottom: 2px solid var(--ef-yellow-cta);
+  font-family: var(--ef-font-ui); font-stretch: var(--ef-wider);
+  font-size: .66rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.gb-count { color: var(--ef-yellow); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.gb-fields { display: flex; flex-direction: column; gap: 1rem; padding: 1.15rem 1.15rem 1.25rem; }
+.gb-field { display: flex; flex-direction: column; gap: .45rem; }
+.gb-label {
+  display: flex; align-items: baseline; gap: .45rem;
+  font-family: var(--ef-font-ui); font-size: .8rem; font-weight: 700; color: var(--ef-ink-1);
+}
+.gb-label em {
+  font-style: normal; font-family: var(--ef-font-ui); font-stretch: var(--ef-wider);
+  font-size: .58rem; font-weight: 600; letter-spacing: .14em; color: var(--ef-ink-4);
+}
+.gb-input {
+  width: 100%; font-family: var(--ef-font-text); font-size: .925rem; line-height: 1.6; color: var(--ef-ink-1);
+  background: var(--ef-bg-1); border: 1px solid var(--ef-border); border-radius: 3px;
+  padding: .66rem .8rem; outline: none;
+  transition: border-color .16s var(--ef-ease-snap), background-color .16s var(--ef-ease-snap), box-shadow .16s var(--ef-ease-snap);
+}
+.gb-input::placeholder { color: var(--ef-ink-4); }
+.gb-input:focus {
+  border-color: var(--ef-ink-1); background: var(--ef-bg-0);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ef-yellow-cta) 45%, transparent);
+}
+.gb-textarea { display: block; resize: vertical; min-height: 6.75rem; }
+.gb-input.is-invalid { border-color: #c0392b; }
+.gb-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.gb-counter {
+  font-family: var(--ef-font-ui); font-stretch: var(--ef-wide);
+  font-variant-numeric: tabular-nums lining-nums; font-size: .72rem; font-weight: 600;
+  letter-spacing: .04em; color: var(--ef-ink-4);
+}
+.gb-counter.is-warn { color: var(--ef-yellow-ink); }
+.gb-actions .ef-btn-morph { flex: none; }
+
+.gb-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+}
+.gb-item {
+  display: flex; flex-direction: column; gap: .7rem;
+  padding: 1rem 1.1rem .8rem; min-height: 136px;
+  background: var(--ef-bg-0); border: 1px solid var(--ef-border); border-left: 2px solid var(--ef-yellow-cta);
+  border-radius: 3px;
+}
+.gb-item-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.gb-item-name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--ef-font-ui); font-stretch: var(--ef-wide);
+  font-size: .95rem; font-weight: 700; color: var(--ef-ink-1);
+}
+.gb-item-time {
+  flex: none; font-family: var(--ef-font-mono); font-size: .64rem;
+  letter-spacing: .04em; color: var(--ef-ink-4); font-variant-numeric: tabular-nums;
+}
+.gb-item-text {
+  margin: 0; font-family: var(--ef-font-text); font-size: .925rem; line-height: 1.8; color: var(--ef-ink-2);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.gb-item-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  margin-top: auto; padding-top: .55rem; border-top: 1px dashed var(--ef-border-subtle);
+  font-family: var(--ef-font-ui); font-stretch: var(--ef-wider);
+  font-size: .58rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ef-ink-4);
+}
+.gb-del {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 2px;
+  background: transparent; color: var(--ef-ink-4); cursor: pointer;
+  transition: color .16s var(--ef-ease-snap), border-color .16s var(--ef-ease-snap);
+}
+.gb-del svg { width: 15px; height: 15px; display: block; }
+.gb-del:hover, .gb-del:focus-visible { color: #b03030; border-color: currentColor; }
+.gb-empty {
+  margin: 0; padding: 1.7rem 1rem; text-align: center;
+  border: 1px dashed var(--ef-border-strong); border-radius: 3px;
+  font-family: var(--ef-font-text); font-size: .9rem; line-height: 1.7; color: var(--ef-ink-4);
+}
+.gb-empty[hidden] { display: none; }
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 1023px) {
   .ch-row { grid-template-columns: 2.25rem 9.5rem minmax(0, 1fr) 5.25rem 2.75rem; gap: 1rem; }
@@ -2031,6 +2143,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   .skills-lead { grid-template-columns: 1fr; align-items: start; gap: 1rem; }
   .slots { grid-template-columns: 1fr; }
   .slot { min-height: 210px; }
+  .gb-grid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 760px) {
   .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2057,6 +2170,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   .ch-state { grid-area: state; font-size: .7rem; }
   .ch-go { grid-area: go; }
   .ch-cn { font-size: .98rem; }
+  .gb-list { grid-template-columns: 1fr; }
   .foot-main { flex-direction: column; gap: 2rem; }
   .foot-top { flex-direction: row; align-items: center; gap: .75rem; }
   .hdr-status { display: none; }
@@ -2113,6 +2227,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
       <a class="nav-tab" href="#works" data-nav="works"><span class="tab-idx ef-wide">03</span>作品</a>
       <a class="nav-tab" href="#skills" data-nav="skills"><span class="tab-idx ef-wide">04</span>技能</a>
       <a class="nav-tab" href="#channels" data-nav="channels"><span class="tab-idx ef-wide">05</span>频道</a>
+      <a class="nav-tab" href="#guestbook" data-nav="guestbook"><span class="tab-idx ef-wide">06</span>留言</a>
     </nav>
 
     <div class="hdr-right">
@@ -2473,6 +2588,59 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
       </div>
     </div>
   </section>
+
+  <!-- ================= 05 留言板 ================= -->
+  <section class="sec sec--paper" id="guestbook" aria-labelledby="guestbook-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="ef-section-title" data-reveal-title>
+          <span class="ef-section-title__block"><span class="ef-section-title__arrow">↗</span></span>
+          <span class="ef-section-title__text">
+            <span class="ef-section-title__en">// 05 — Guestbook</span>
+            <span class="ef-section-title__cn" id="guestbook-title">留言板</span>
+          </span>
+        </div>
+        <span class="sec-ghost ef-ghost-num" aria-hidden="true">05</span>
+      </div>
+
+      <div class="gb-grid">
+        <div class="gb-intro ef-reveal">
+          <h3 class="gb-big">来都来了，<br>写两句再走。</h3>
+          <p class="gb-desc">想说什么都行：打个招呼、留个建议，或者只是证明你来过。</p>
+          <p class="gb-local-note">
+            <i class="dot dot--hollow" aria-hidden="true"></i>
+            <span><strong>本机暂存</strong> · 云服务还没有开通，留言只保存在你当前这台设备的浏览器里（换设备或清缓存后会消失）。等云端开通了，这里会换成真正的公共留言板。</span>
+          </p>
+        </div>
+
+        <form class="gb-form ef-card ef-reveal" id="gb-form" style="--rd: 90ms" novalidate>
+          <div class="gb-form-head ef-surface-stripe">
+            <span>New Message // 写留言</span>
+            <span class="gb-count" id="gb-count">00 条</span>
+          </div>
+          <div class="gb-fields">
+            <label class="gb-field" for="gb-name">
+              <span class="gb-label">昵称 <em>Name</em></span>
+              <input class="gb-input" id="gb-name" name="name" type="text" maxlength="16" placeholder="怎么称呼你（选填）" autocomplete="nickname" />
+            </label>
+            <label class="gb-field" for="gb-text">
+              <span class="gb-label">留言 <em>Message</em></span>
+              <textarea class="gb-input gb-textarea" id="gb-text" name="text" rows="4" maxlength="140" placeholder="写点什么吧，最多 140 字（Ctrl + Enter 发送）" required></textarea>
+            </label>
+            <div class="gb-actions">
+              <span class="gb-counter" id="gb-counter" aria-live="polite">0 / 140</span>
+              <button class="ef-btn-morph ef-btn-morph--yellow" type="submit" id="gb-submit">
+                <span class="ef-btn-morph__label">贴上去</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <ul class="gb-list" id="gb-list" aria-live="polite" aria-label="本机留言列表"></ul>
+      <p class="gb-empty" id="gb-empty">还没有留言，沙发等你来坐。</p>
+    </div>
+  </section>
 </main>
 
 <!-- ================= 页脚 ================= -->
@@ -2500,6 +2668,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
             <li><a href="#works">作品</a></li>
             <li><a href="#skills">技能清单</a></li>
             <li><a href="#channels">找到我</a></li>
+            <li><a href="#guestbook">留言板</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -2548,6 +2717,10 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   <a class="dock-item" href="#channels" data-nav="channels" aria-label="频道">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 10.2 14.3"></path><path d="M21 3.5 14.6 20.5l-4.4-6.2L4 9.9Z"></path></svg>
     <span>频道</span>
+  </a>
+  <a class="dock-item" href="#guestbook" data-nav="guestbook" aria-label="留言">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8 8 0 0 1-8 8H8.2L4 22.4l.9-4.5a8 8 0 1 1 15.6-6.3Z"></path></svg>
+    <span>留言</span>
   </a>
 </nav>
 
@@ -2945,7 +3118,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   }
   window.addEventListener('scroll', function () {
     if (Date.now() < spyLockUntil) return;
-    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 6) setActive('channels');
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 6) setActive('guestbook');
   }, { passive: true });
   window.addEventListener('resize', positionGliders);
   window.addEventListener('load', positionGliders);
@@ -2971,6 +3144,110 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   } else {
     revealTargets.forEach(turnOn);
   }
+
+  /* ---------- 05 留言板（本机暂存 · localStorage） ---------- */
+  (function guestbook() {
+    var form = $('#gb-form');
+    if (!form) return;
+    var KEY = 'dogkun-guestbook-v1';
+    var MAX = 140, NAME_MAX = 16, LIMIT = 60;
+    var nameEl = $('#gb-name'), textEl = $('#gb-text'), counter = $('#gb-counter');
+    var listEl = $('#gb-list'), emptyEl = $('#gb-empty'), countEl = $('#gb-count');
+    var storeOk = true, items = [];
+
+    try {
+      var raw = localStorage.getItem(KEY);
+      items = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(items)) items = [];
+    } catch (e) { storeOk = false; items = []; }
+
+    function save() {
+      if (!storeOk) return false;
+      try { localStorage.setItem(KEY, JSON.stringify(items.slice(0, LIMIT))); return true; }
+      catch (e) { storeOk = false; return false; }
+    }
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmtTime(ts) {
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return '';
+      return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    function render() {
+      listEl.textContent = '';
+      items.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).forEach(function (m) {
+        var li = document.createElement('li');
+        li.className = 'gb-item';
+
+        var top = document.createElement('div'); top.className = 'gb-item-top';
+        var nm = document.createElement('span'); nm.className = 'gb-item-name'; nm.textContent = m.name || '匿名访客';
+        var tm = document.createElement('time'); tm.className = 'gb-item-time';
+        tm.dateTime = new Date(m.at || 0).toISOString(); tm.textContent = fmtTime(m.at);
+        top.appendChild(nm); top.appendChild(tm);
+
+        var tx = document.createElement('p'); tx.className = 'gb-item-text'; tx.textContent = m.text || '';
+
+        var ft = document.createElement('div'); ft.className = 'gb-item-foot';
+        var tag = document.createElement('span'); tag.textContent = '本机暂存 // Local';
+        var del = document.createElement('button'); del.type = 'button'; del.className = 'gb-del';
+        del.setAttribute('aria-label', '删除这条留言'); del.title = '删除这条留言';
+        del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"></path><path d="M9.5 7V4.8h5V7"></path><path d="M7 7l.8 12.2h8.4L17 7"></path></svg>';
+        del.addEventListener('click', function () {
+          items = items.filter(function (x) { return x.id !== m.id; });
+          save(); render();
+          toast('已删除这条留言');
+        });
+        ft.appendChild(tag); ft.appendChild(del);
+
+        li.appendChild(top); li.appendChild(tx); li.appendChild(ft);
+        listEl.appendChild(li);
+      });
+      var n = items.length;
+      countEl.textContent = pad(n) + ' 条';
+      emptyEl.hidden = n > 0;
+    }
+    function updateCounter() {
+      var len = textEl.value.length;
+      counter.textContent = len + ' / ' + MAX;
+      counter.classList.toggle('is-warn', len >= MAX);
+      if (len > 0) textEl.classList.remove('is-invalid');
+    }
+    textEl.addEventListener('input', updateCounter);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = textEl.value.trim();
+      if (!text) {
+        textEl.classList.add('is-invalid');
+        textEl.focus();
+        toast('先写点什么再贴上去');
+        return;
+      }
+      var name = nameEl.value.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
+      if (!storeOk) {
+        toast('这个浏览器不允许本地存储，留言保存不了');
+        return;
+      }
+      items.unshift({
+        id: 'm' + Date.now() + Math.random().toString(36).slice(2, 7),
+        name: name, text: text.slice(0, MAX), at: Date.now()
+      });
+      if (items.length > LIMIT) items = items.slice(0, LIMIT);
+      if (!save()) { toast('保存失败：浏览器不允许写入本地存储'); return; }
+      textEl.value = '';
+      updateCounter();
+      render();
+      toast('留言已贴到本机 · 只保存在这台设备上');
+    });
+    textEl.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        if (form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    });
+    if (!storeOk) emptyEl.textContent = '这个浏览器不允许本地存储，留言板暂时用不了。';
+    updateCounter();
+    render();
+  })();
 
   /* ---------- 回到顶部 ---------- */
   var toTop = $('#to-top');
