@@ -1,0 +1,37 @@
+<script>
+(function () {
+  'use strict';
+  var docEl = document.documentElement;
+  var KEY = 'dogkun-polarity';
+  var btn = document.getElementById('polarity-toggle');
+  function set(p) {
+    docEl.setAttribute('data-ef-polarity', p === 'dark' ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-pressed', p === 'dark' ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(saved === 'dark' ? 'dark' : 'light');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var next = docEl.getAttribute('data-ef-polarity') === 'dark' ? 'light' : 'dark';
+      set(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  }
+  var bar = document.getElementById('post-progress');
+  if (bar) {
+    var ticking = false;
+    var upd = function () {
+      ticking = false;
+      var h = docEl.scrollHeight - window.innerHeight;
+      var r = h > 0 ? window.scrollY / h : 1;
+      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, r)) + ')';
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(upd); }
+    }, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+})();
+</script>

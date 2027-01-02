@@ -1,0 +1,72 @@
+---
+layout: blog
+title: 日志
+description: 阿狗君的日志列表。文章以 Markdown 存在 GitHub 上，GitHub Pages 自动解析成页面。
+permalink: /blog/
+---
+<section class="blog-hero">
+  <div class="wrap blog-hero-inner">
+    <span class="ef-breadcrumb">Index // 日志列表</span>
+    <h1 class="blog-title">想到什么，<br>就<mark class="hl">写下来</mark>。</h1>
+    <p class="blog-desc">这里是阿狗君的日志。写得不深，但都是真的。文章以 Markdown 存在 GitHub 上，每一次提交，都会自动变成你正在看的这一页。</p>
+    <div class="blog-stats">
+      <div class="blog-stat">
+        <span class="blog-stat-k">Posts / 文章</span>
+        <span class="blog-stat-v">{{ site.posts.size }} 篇</span>
+      </div>
+      <div class="blog-stat">
+        <span class="blog-stat-k">Latest / 最近更新</span>
+        <span class="blog-stat-v">{% if site.posts.size > 0 %}{{ site.posts.first.date | date: "%Y.%m.%d" }}{% else %}—{% endif %}</span>
+      </div>
+      <div class="blog-stat">
+        <span class="blog-stat-k">Source / 内容源</span>
+        <span class="blog-stat-v">GitHub · Markdown</span>
+      </div>
+    </div>
+  </div>
+  <span class="blog-ghost" aria-hidden="true">BLOG</span>
+</section>
+
+<section class="blog-list-sec" aria-label="全部日志">
+  <div class="wrap">
+    <div class="blog-list-head">
+      <span class="blog-list-en">// All Posts</span>
+      <span class="blog-list-count">共 {{ site.posts.size }} 篇 · 新的在前</span>
+    </div>
+
+    {% if site.posts.size > 0 %}
+    <ol class="blog-list" role="list">
+      {% for post in site.posts %}
+      <li>
+        <a class="post-row" href="{{ post.url | relative_url }}">
+          <span class="post-row-idx" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+          <span class="post-row-main">
+            <span class="post-row-meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+              {% if post.tags and post.tags.size > 0 %}
+              <span class="post-row-tags">{% for tag in post.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</span>
+              {% endif %}
+            </span>
+            <span class="post-row-title">{{ post.title | escape }}</span>
+            <span class="post-row-sum">{{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 96 }}</span>
+          </span>
+          <span class="post-row-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8.5 7H17v8.5"></path></svg>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="blog-empty">还没有文章。在仓库新建 <code>_posts/YYYY-MM-DD-slug.md</code>，提交后它就会出现在这里。</p>
+    {% endif %}
+
+    <div class="blog-source">
+      <p><strong>这里是怎么运作的</strong> —— 没有服务器，也没有数据库。文章是仓库 <code>_posts/</code> 里的 <code>.md</code> 文件，GitHub Pages 用 Jekyll 在构建时把它们解析成页面。写一篇、提交一次，大约一分钟后这里就多一行。</p>
+      <a class="ef-btn-pill" href="https://github.com/dog-kun/dog-kun.github.io" target="_blank" rel="noopener">
+        <span class="ef-pill-track" aria-hidden="true"></span>
+        <span>去 GitHub 看仓库 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+<header class="site-header" data-ef-polarity="dark">
+  <div class="hdr">
+    <a class="brand" href="{{ '/' | relative_url }}#home" aria-label="阿狗君 DOGKUN · 回到主页">
+      <span class="brand-mark" aria-hidden="true">DK</span>
+      <span class="brand-text">
+        <span class="brand-name ef-wider">DOGKUN</span>
+        <span class="brand-cn">阿狗君</span>
+      </span>
+    </a>
+    <span class="blog-crumb" aria-hidden="true">// Blog<em>日志系统</em></span>
+    <div class="hdr-right">
+      {% if page.layout == 'post' %}
+      <a class="blog-back" href="{{ '/blog/' | relative_url }}">← 日志列表</a>
+      {% else %}
+      <a class="blog-back" href="{{ '/' | relative_url }}">← 回到主页</a>
+      {% endif %}
+      <button class="ef-btn-icon hdr-toggle" id="polarity-toggle" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+        <svg class="ico icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"></path>
+        </svg>
+        <svg class="ico icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.4 14.2A8.5 8.5 0 1 1 9.8 3.6a6.8 6.8 0 0 0 10.6 10.6Z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  {% if include.progress %}<span class="blog-progress" id="post-progress" aria-hidden="true"></span>{% endif %}
+</header>

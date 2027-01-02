@@ -2179,9 +2179,20 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
 @media (max-width: 520px) {
   .hero-meta__extra { display: none; }
 }
+@media (min-width: 900px) and (max-width: 1160px) {
+  .nav-tab { padding: 0 .58rem; }
+  .nav-tab .tab-idx { display: none; }
+}
+@media (max-width: 560px) {
+  .dock-item { min-width: 56px; padding: 0 .4rem; }
+}
 @media (max-width: 400px) {
   .brand-cn { display: none; }
-  .dock-item { min-width: 62px; padding: 0 .45rem; }
+  .dock-item { min-width: 50px; padding: 0 .3rem; letter-spacing: .02em; }
+}
+@media (max-width: 350px) {
+  .dock { gap: 0; padding: 5px; }
+  .dock-item { min-width: 46px; padding: 0 .18rem; }
 }
 
 /* ---------- 无障碍：减少动态效果 ---------- */
@@ -2227,7 +2238,8 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
       <a class="nav-tab" href="#works" data-nav="works"><span class="tab-idx ef-wide">03</span>作品</a>
       <a class="nav-tab" href="#skills" data-nav="skills"><span class="tab-idx ef-wide">04</span>技能</a>
       <a class="nav-tab" href="#channels" data-nav="channels"><span class="tab-idx ef-wide">05</span>频道</a>
-      <a class="nav-tab" href="#guestbook" data-nav="guestbook"><span class="tab-idx ef-wide">06</span>留言</a>
+      <a class="nav-tab" href="blog/" data-nav="blog"><span class="tab-idx ef-wide">06</span>博客</a>
+      <a class="nav-tab" href="#guestbook" data-nav="guestbook"><span class="tab-idx ef-wide">07</span>留言</a>
     </nav>
 
     <div class="hdr-right">
@@ -2274,7 +2286,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
 
         <div class="hero-meta">
           <span class="ef-crosshair" aria-hidden="true"></span>
-          <span>STATUS // ONLINE · 坐标互联网<span class="hero-meta__extra"> · LAST SYNC 2026.12</span></span>
+          <span>STATUS // ONLINE · 坐标互联网<span class="hero-meta__extra"> · LAST SYNC 2027.01</span></span>
         </div>
       </div>
 
@@ -2576,15 +2588,15 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
           </span>
         </div>
 
-        <div class="ch-row is-reserved ef-reveal" role="listitem" style="--rd: 240ms" aria-label="博客，预留">
+        <a class="ch-row ef-reveal" role="listitem" style="--rd: 240ms" href="blog/" aria-label="博客日志">
           <span class="ch-idx" aria-hidden="true">05</span>
           <span class="ch-name"><span class="ch-cn">博客</span><span class="ch-en">Blog</span></span>
-          <span class="ch-handle">还没开始写，位置先留着。</span>
-          <span class="ch-state"><i class="dot dot--hollow" aria-hidden="true"></i>预留</span>
+          <span class="ch-handle">写在 GitHub 上的 Markdown，自动变成一页页日志。</span>
+          <span class="ch-state"><i class="dot dot--on" aria-hidden="true"></i>在线</span>
           <span class="ch-go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="18" cy="12" r="1.6"></circle></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8.5 7H17v8.5"></path></svg>
           </span>
-        </div>
+        </a>
       </div>
     </div>
   </section>
@@ -2668,6 +2680,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
             <li><a href="#works">作品</a></li>
             <li><a href="#skills">技能清单</a></li>
             <li><a href="#channels">找到我</a></li>
+            <li><a href="blog/">博客日志</a></li>
             <li><a href="#guestbook">留言板</a></li>
           </ul>
         </div>
@@ -2678,7 +2691,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
             <li><a href="https://github.com/dog-kun" target="_blank" rel="noopener">GitHub ↗</a></li>
             <li><a href="mailto:dogkun2023@163.com">dogkun2023@163.com</a></li>
             <li><a href="#channels">X（预留）</a></li>
-            <li><a href="#channels">博客（预留）</a></li>
+            <li><a href="blog/">博客日志 ↗</a></li>
           </ul>
         </div>
       </div>
@@ -2693,7 +2706,7 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
 
     <div class="foot-bar">
       <span>© 2026 阿狗君 DOGKUN · 保留所有梦想</span>
-      <span>V1.0 — 2026.12 · 非官方个人主页</span>
+      <span>V1.1 — 2027.01 · 非官方个人主页</span>
       <span>MADE WITH 梦想 &amp; 不少时间</span>
     </div>
   </div>
@@ -2717,6 +2730,10 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
   <a class="dock-item" href="#channels" data-nav="channels" aria-label="频道">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 10.2 14.3"></path><path d="M21 3.5 14.6 20.5l-4.4-6.2L4 9.9Z"></path></svg>
     <span>频道</span>
+  </a>
+  <a class="dock-item" href="blog/" data-nav="blog" aria-label="博客">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.6h12a1.4 1.4 0 0 1 1.4 1.4v15.4H6a1.6 1.6 0 0 1-1.6-1.6V5.2A1.6 1.6 0 0 1 6 3.6Z"></path><path d="M4.4 17.2H19.4"></path><path d="M8.4 8.2h6.6"></path><path d="M8.4 11.8h4.4"></path></svg>
+    <span>博客</span>
   </a>
   <a class="dock-item" href="#guestbook" data-nav="guestbook" aria-label="留言">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8 8 0 0 1-8 8H8.2L4 22.4l.9-4.5a8 8 0 1 1 15.6-6.3Z"></path></svg>

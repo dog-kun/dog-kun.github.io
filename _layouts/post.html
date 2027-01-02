@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ef-polarity="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page.title | escape }} — 阿狗君 DOGKUN</title>
+  <meta name="description" content="{{ page.summary | default: site.description | strip_html | normalize_whitespace | escape }}" />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="{{ page.title | escape }}" />
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip_html | normalize_whitespace | escape }}" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23F2E200'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='26' text-anchor='middle' fill='%23191919'%3EDK%3C/text%3E%3C/svg%3E" />
+  <link rel="alternate" type="application/rss+xml" title="阿狗君 DOGKUN · 日志" href="{{ '/blog/feed.xml' | relative_url }}" />
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}" />
+</head>
+<body class="ef ef-blog">
+<a class="skip-link" href="#content">跳到正文</a>
+{% include topbar.html progress=true %}
+<main id="content">
+  <article class="post-article">
+    <header class="post-head">
+      <div class="post-meta">
+        <span class="post-log">LOG // {{ page.date | date: "%Y.%m.%d" }}</span>
+        <span class="post-dot" aria-hidden="true"></span>
+        <span>约 {{ page.content | strip_html | strip | size | divided_by: 380 | plus: 1 }} 分钟读完</span>
+        {% if page.tags and page.tags.size > 0 %}
+        <span class="post-dot" aria-hidden="true"></span>
+        <span class="post-tags">{% for tag in page.tags %}<span class="post-tag">#{{ tag | escape }}</span>{% endfor %}</span>
+        {% endif %}
+      </div>
+      <h1 class="post-title">{{ page.title | escape }}</h1>
+      {% if page.summary and page.summary != "" %}<p class="post-lead">{{ page.summary }}</p>{% endif %}
+    </header>
+
+    <div class="post-body">
+      {{ content }}
+    </div>
+
+    <footer class="post-foot">
+      <div class="post-source">
+        <span>Source // 本文源文件</span>
+        <a href="https://github.com/dog-kun/dog-kun.github.io/blob/main/{{ page.path }}" target="_blank" rel="noopener">在 GitHub 上看 / 改这一篇 ↗</a>
+      </div>
+      <a class="ef-btn-pill" href="{{ '/blog/' | relative_url }}">
+        <span class="ef-pill-track" aria-hidden="true"></span>
+        <span>返回日志列表</span>
+      </a>
+    </footer>
+  </article>
+
+  <nav class="post-nav" aria-label="上一篇与下一篇">
+    {% if page.previous %}
+    <a class="post-nav-item" href="{{ page.previous.url | relative_url }}">
+      <span class="post-nav-k">← 上一篇</span>
+      <span class="post-nav-t">{{ page.previous.title | escape }}</span>
+    </a>
+    {% else %}
+    <span class="post-nav-item is-empty" aria-hidden="true"></span>
+    {% endif %}
+    {% if page.next %}
+    <a class="post-nav-item post-nav-item--next" href="{{ page.next.url | relative_url }}">
+      <span class="post-nav-k">下一篇 →</span>
+      <span class="post-nav-t">{{ page.next.title | escape }}</span>
+    </a>
+    {% else %}
+    <span class="post-nav-item post-nav-item--next is-empty" aria-hidden="true"></span>
+    {% endif %}
+  </nav>
+
+  <p class="post-gb">想说什么？<a href="{{ '/' | relative_url }}#guestbook">去主页留言板贴一条 →</a></p>
+</main>
+{% include blog-foot.html %}
+{% include blog-scripts.html %}
+</body>
+</html>

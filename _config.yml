@@ -1,0 +1,27 @@
+title: "阿狗君 DOGKUN"
+tagline: "有梦想的中学生"
+description: "阿狗君（DOGKUN）的个人日志：一个中学生在互联网上的碎碎念、折腾记录，还有还没做完的梦。"
+url: "https://dogkun.dpdns.org"
+repository: "dog-kun/dog-kun.github.io"
+
+timezone: Asia/Shanghai
+lang: zh-CN
+
+# 所有文章都生成到 /blog/年/月/日/英文短名/
+permalink: /blog/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
