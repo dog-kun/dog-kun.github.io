@@ -3117,7 +3117,12 @@ a.ch-row:hover .ch-go, .ch-copy:hover {
     positionGliders();
   }
   navLinks.forEach(function (a) {
-    a.addEventListener('click', function () {
+    a.addEventListener('click', function (e) {
+      if (location.protocol === 'file:' && a.getAttribute('href') === 'blog/') {
+        e.preventDefault();
+        toast('「博客」在线上：联网打开 dogkun.dpdns.org/blog/ 才能看');
+        return;
+      }
       spyLockUntil = Date.now() + 900;
       setActive(a.getAttribute('data-nav'));
     });
